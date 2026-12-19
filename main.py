@@ -41,12 +41,16 @@ def main():
             heap.append(hub)
         heapify(heap)
 
+        cnt = 0
+        total = 0
         while heap:
             e = heappop(heap)
             u = e & MASK
             d = e >> SHIFT
             if d != dist[u]:
                 continue
+            cnt += 1
+            total += d
             for p in adj[u]:
                 v = p & MASK
                 nd = d + (p >> SHIFT)
@@ -54,12 +58,6 @@ def main():
                     dist[v] = nd
                     heappush(heap, (nd << SHIFT) | v)
 
-        cnt = 0
-        total = 0
-        for dv in dist:
-            if dv < BIG:
-                cnt += 1
-                total += dv
         out.append(str(cnt) + ' ' + str(total))
 
     stem = name.rsplit('.', 1)[0]
